@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cohort | Transforming Enterprises with Strategic AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#bdc7dc",
+                        "inverse-primary": "#0053db",
+                        "outline": "#8d90a0",
+                        "on-secondary-fixed": "#002116",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#1b1b1c",
+                        "outline-variant": "#434655",
+                        "on-secondary-fixed-variant": "#00513b",
+                        "surface": "#131314",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary": "#273141",
+                        "surface-container-highest": "#353436",
+                        "on-secondary": "#003828",
+                        "on-primary-container": "#eeefff",
+                        "secondary-container": "#04b98a",
+                        "primary-fixed": "#dbe1ff",
+                        "on-surface": "#e5e2e3",
+                        "tertiary-container": "#646e81",
+                        "on-background": "#e5e2e3",
+                        "surface-variant": "#353436",
+                        "on-tertiary-fixed-variant": "#3d4759",
+                        "primary": "#b4c5ff",
+                        "on-primary": "#002a78",
+                        "inverse-surface": "#e5e2e3",
+                        "surface-bright": "#39393a",
+                        "surface-container": "#1f1f20",
+                        "surface-container-lowest": "#0e0e0f",
+                        "inverse-on-surface": "#303031",
+                        "background": "#131314",
+                        "on-secondary-container": "#00422f",
+                        "tertiary-fixed": "#d9e3f9",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "tertiary": "#bdc7dc",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-tint": "#b4c5ff",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#121c2c",
+                        "surface-dim": "#131314",
+                        "secondary-fixed-dim": "#4bdeac",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "secondary-fixed": "#6dfbc7",
+                        "primary-container": "#2563eb",
+                        "on-surface-variant": "#c3c6d7",
+                        "on-tertiary-container": "#ecf1ff",
+                        "secondary": "#4bdeac"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #131314; color: #e5e2e3; }
+        .headline-serif { font-family: 'Newsreader', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .precision-gradient { background: linear-gradient(135deg, #4bdeac 0%, #04b98a 100%); }
+        .metallic-gradient { background: linear-gradient(135deg, #2563eb 0%, #b4c5ff 100%); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 z-50 w-full bg-slate-950/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center w-full">
+<div class="font-['Newsreader'] text-2xl font-bold tracking-tighter text-slate-50">Cohort</div>
+<div class="hidden md:flex items-center gap-12">
+<a class="font-['Newsreader'] text-lg tracking-tight uppercase font-medium text-slate-50 border-b-2 border-emerald-400 pb-1 transition-colors duration-300" href="#">Home</a>
+<a class="font-['Newsreader'] text-lg tracking-tight uppercase font-medium text-slate-400 pb-1 hover:text-emerald-400 transition-colors duration-300" href="#">Services</a>
+<a class="font-['Newsreader'] text-lg tracking-tight uppercase font-medium text-slate-400 pb-1 hover:text-emerald-400 transition-colors duration-300" href="#">About</a>
+<a class="font-['Newsreader'] text-lg tracking-tight uppercase font-medium text-slate-400 pb-1 hover:text-emerald-400 transition-colors duration-300" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden md:block px-6 py-2 text-sm font-medium tracking-wide uppercase precision-gradient text-on-secondary-container hover:opacity-90 active:scale-[0.99] transition-all">
+                    Get Started
+                </button>
+<button class="text-slate-50 md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-8 mb-40">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-8">
+<span class="inline-block px-3 py-1 bg-surface-container-high text-primary font-label text-xs uppercase tracking-[0.2em] mb-8">Established Intelligence</span>
+<h1 class="headline-serif text-6xl md:text-8xl font-bold tracking-tighter text-on-surface leading-[0.9] mb-12">
+                        Transforming <br/>
+                        Enterprises with <br/>
+                        Strategic AI.
+                    </h1>
+<p class="max-w-xl text-on-surface-variant text-lg leading-relaxed mb-12">
+                        Leveraging 15+ years of large-scale enterprise experience and a track record of successful startup exits to bridge the gap between AI hype and operational reality.
+                    </p>
+<div class="flex flex-wrap gap-8 items-center">
+<button class="px-10 py-4 precision-gradient text-on-secondary-container font-medium uppercase tracking-widest text-sm hover:shadow-[0_0_30px_-5px_rgba(75,222,172,0.3)] transition-all">
+                            Partner With Us
+                        </button>
+<div class="flex items-center gap-4 text-on-surface-variant group cursor-pointer">
+<span class="text-sm font-label uppercase tracking-widest border-b border-transparent group-hover:border-on-surface-variant transition-all">View Our Methodology</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 mt-12 lg:mt-0">
+<div class="aspect-[3/4] bg-surface-container-low relative overflow-hidden">
+<img alt="Strategic Planning" class="object-cover w-full h-full opacity-80 grayscale contrast-125" data-alt="Dramatic high-contrast black and white portrait of a strategic consultant in a minimalist architectural office with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAenGE_GIUO2HSNXRCy_Nyexr07qFeN5Y0QiXiXrqvGhsOdqonsePlg5oUN5wdUHZiyrNxggCIkUyM3cYa0dRhD8974kBYBeTtMXgJoUFGdPoMP3M1-C6QGFdkuPZv2G4W_rTMVn4gTqPGAgwoiwinQ3u5IrqVH5jRXuRsW94VfSeVOLJ4U5UgGyRZeE81HVd2PS835ZdjnSI7j6GaQpfGuTszBQOGg0S7_11LqQFVIjrbfomWDe9hlBagK25sgfnVQPGlguAjJOEk"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-slate-950 to-transparent">
+<p class="headline-serif italic text-2xl text-slate-50">"AI is not a tool; it is a structural realignment of the enterprise."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Three Pillars - Asymmetric Bento Grid -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="max-w-2xl">
+<h2 class="headline-serif text-5xl font-bold mb-6">Our Core Pillars</h2>
+<p class="text-on-surface-variant text-lg">We don't just consult; we architect. Our approach is grounded in technical rigor and enterprise-grade stability.</p>
+</div>
+<div class="flex gap-4">
+<div class="px-6 py-4 bg-surface-container-high border-l-2 border-secondary">
+<span class="block text-2xl font-bold text-on-surface tracking-tighter">15+ Years</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Enterprise Exp.</span>
+</div>
+<div class="px-6 py-4 bg-surface-container-high border-l-2 border-secondary">
+<span class="block text-2xl font-bold text-on-surface tracking-tighter">Multi-Exit</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Track Record</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Pillar 1: Build -->
+<div class="bg-surface-container p-10 flex flex-col justify-between min-h-[400px] hover:bg-surface-container-high transition-colors duration-500">
+<div>
+<div class="w-12 h-12 mb-12 flex items-center justify-center bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">architecture</span>
+</div>
+<h3 class="headline-serif text-3xl mb-4 font-bold">Build</h3>
+<p class="text-on-surface-variant leading-relaxed">AI Product Engineering. Custom LLM development, RAG systems, and proprietary AI agents built for your specific data ecosystem.</p>
+</div>
+<div class="mt-12 flex items-center gap-2 text-primary font-label text-xs uppercase tracking-widest">
+<span>Engineering Excellence</span>
+</div>
+</div>
+<!-- Pillar 2: Assess -->
+<div class="bg-surface-container-highest p-10 flex flex-col justify-between min-h-[400px] md:translate-y-12">
+<div>
+<div class="w-12 h-12 mb-12 flex items-center justify-center bg-secondary/10 text-secondary">
+<span class="material-symbols-outlined text-3xl">analytics</span>
+</div>
+<h3 class="headline-serif text-3xl mb-4 font-bold">Assess</h3>
+<p class="text-on-surface-variant leading-relaxed">AI Readiness &amp; Process Mapping. We audit your existing infrastructure to identify high-leverage opportunities for AI integration.</p>
+</div>
+<div class="mt-12 flex items-center gap-2 text-secondary font-label text-xs uppercase tracking-widest">
+<span>Risk Mitigation</span>
+</div>
+</div>
+<!-- Pillar 3: Optimize -->
+<div class="bg-surface-container p-10 flex flex-col justify-between min-h-[400px] hover:bg-surface-container-high transition-colors duration-500">
+<div>
+<div class="w-12 h-12 mb-12 flex items-center justify-center bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<h3 class="headline-serif text-3xl mb-4 font-bold">Optimize</h3>
+<p class="text-on-surface-variant leading-relaxed">Workflow Automation. Turning multi-day processes into sub-second tasks through intelligent, agentic orchestration.</p>
+</div>
+<div class="mt-12 flex items-center gap-2 text-primary font-label text-xs uppercase tracking-widest">
+<span>Maximum Efficiency</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Insight Rail / Context Section -->
+<section class="max-w-7xl mx-auto px-8 py-40">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="relative">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 blur-3xl rounded-full"></div>
+<div class="p-1 bg-surface-container-highest">
+<img alt="Team at Work" class="w-full grayscale brightness-75" data-alt="A small team of expert consultants in a high-end glass-walled conference room overlooking a modern city skyline at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzwx9RLKfd4AONDEKd-jZaIcouCcu9zIjRgMsIV5h8MmYcIYsasyrCZqYtoZnyJOOZAOrXQlK2UYOaAZ0Zd_RoW8-ZoKnRBDZnxHnbDoyBUMGvBcO29iYdjkPO2-DPFgQLqvTS2H2KrZg3r_TsjBJiq307ycTaPsSMIBmfOtiBA7H4gS9l-TpP-YConMgwHE1KVFqOsg70-aHEV6LoKl5wwJtwnU2ZdhOIJyZqUYfGG7ixruZvO8c75qxVsafMRpwdfcZwfWh_2DU"/>
+</div>
+<div class="absolute -bottom-8 -right-8 bg-surface-container-lowest p-8 border-l-2 border-secondary max-w-xs">
+<p class="text-sm font-label uppercase tracking-widest text-secondary mb-2">Our Context</p>
+<p class="text-on-surface text-sm leading-relaxed">We focus on Fortune 500 scale problems, where a 1% efficiency gain translates to millions in bottom-line impact.</p>
+</div>
+</div>
+<div>
+<h2 class="headline-serif text-5xl font-bold mb-8 leading-tight">Strategic Pedigree &amp; <br/>Proven Execution</h2>
+<div class="space-y-12">
+<div class="flex gap-6">
+<span class="text-primary headline-serif text-2xl font-bold">01</span>
+<div>
+<h4 class="text-lg font-bold mb-2 uppercase tracking-wide">Enterprise Native</h4>
+<p class="text-on-surface-variant">Deep roots in managing global technology stacks. We understand security, compliance, and legacy constraints.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="text-primary headline-serif text-2xl font-bold">02</span>
+<div>
+<h4 class="text-lg font-bold mb-2 uppercase tracking-wide">Venture Backed Results</h4>
+<p class="text-on-surface-variant">Our partners have founded and exited AI startups, bringing the speed of innovation to the stability of enterprise.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="text-primary headline-serif text-2xl font-bold">03</span>
+<div>
+<h4 class="text-lg font-bold mb-2 uppercase tracking-wide">Technical Pragmatism</h4>
+<p class="text-on-surface-variant">We avoid hype. We deploy technology only when it serves a measurable business outcome.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Endorsements Section -->
+<section class="bg-surface py-32 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col items-center text-center mb-20">
+<span class="text-primary font-label text-xs uppercase tracking-[0.3em] mb-4">Endorsements</span>
+<h2 class="headline-serif text-4xl font-bold">What the Industry Says</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<div class="relative p-12 bg-surface-container-low">
+<span class="material-symbols-outlined absolute top-8 left-8 text-6xl text-on-surface/5" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="text-xl headline-serif italic text-on-surface leading-relaxed relative z-10 mb-8">
+                            "Cohort provided the missing link between our AI roadmap and real-world deployment. Their enterprise background is evident in every recommendation."
+                        </p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full overflow-hidden">
+<img alt="Testimonial 1" class="w-full h-full object-cover grayscale" data-alt="Professional corporate headshot of a female CTO, soft natural lighting, blurred office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc_aQWWDlUIL4g_rz-yy4yLmqI2VuOqNm6RszJ6VsFRb2oUbo-Nnko-zessuWJip7pYnvGigqB5cUp_l1jw7NflGNcrmKCJXsNF2u7Cqayl3jIrfy-4y73r054zfJVg6SeJHLr9nfcaAVCOAzxDB79O4hUPLBmGHUAnhV03QJf1W725MeEuBZOGSaf3-6b6tuxaQtvBbu0XKkJWVKutpIcg9xZ5VixTJnJarHmoMgZN1qYzoYV7ch7DSYjcQUBJZl6TIN_2LpPm4w"/>
+</div>
+<div>
+<p class="font-bold text-sm tracking-wide">Sarah Jenkins</p>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant">CTO, Global Logistics Corp</p>
+</div>
+</div>
+</div>
+<div class="relative p-12 bg-surface-container-low">
+<span class="material-symbols-outlined absolute top-8 left-8 text-6xl text-on-surface/5" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="text-xl headline-serif italic text-on-surface leading-relaxed relative z-10 mb-8">
+                            "Unlike typical consultants, Cohort actually ships. They transformed our underwriting process in 4 months, achieving ROI before the project ended."
+                        </p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full overflow-hidden">
+<img alt="Testimonial 2" class="w-full h-full object-cover grayscale" data-alt="Professional corporate headshot of a male Executive Director, minimalist background, focused look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVsDRZEL_JD1pu41mdhbMrUGJgAzfW34PBk1GCpQFXluNDlIUWSv4IQ_70dWrdl3Olwtj6XzPP7zmYJtMq4SW2LJDnruzjyuZ53_5SOUp5TOctAPaFHjAuwzjKHcnzv_xaFdWySkAFdEztzKrnjc2rj9iWNVeaKqQgQE5z16bAkj4n6RiyuCIfVnhEreVN-IPjHC7O75y2ZcBYfU7DurSUXIz0NnHFOebXi65JTvUJRS8-B1hyxEKQsAVDH5dC0jtQWEL4_u07SrM"/>
+</div>
+<div>
+<p class="font-bold text-sm tracking-wide">David Chen</p>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant">Managing Director, Fintech Partners</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="max-w-7xl mx-auto px-8 py-40">
+<div class="relative overflow-hidden bg-slate-900 px-12 py-24 md:px-24 md:py-32 text-center border border-outline-variant/20">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10"></div>
+<div class="relative z-10 max-w-3xl mx-auto">
+<h2 class="headline-serif text-5xl md:text-6xl font-bold mb-8 leading-tight text-slate-50">Ready to build the future of your enterprise?</h2>
+<p class="text-slate-400 text-lg mb-12">Connect with our strategic advisors to schedule a readiness assessment.</p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center">
+<button class="px-12 py-4 precision-gradient text-on-secondary-container font-medium uppercase tracking-widest text-sm hover:opacity-90 active:scale-[0.98] transition-all">
+                            Book a Strategy Session
+                        </button>
+<button class="px-12 py-4 border border-slate-700 text-slate-50 font-medium uppercase tracking-widest text-sm hover:bg-slate-800 transition-all">
+                            Review Our Case Studies
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 border-t border-slate-800/30 py-12">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="font-['Newsreader'] text-xl font-bold text-slate-50">Cohort</div>
+<div class="flex gap-10">
+<a class="font-['Inter'] text-sm tracking-wide text-slate-400 hover:text-slate-50 underline decoration-emerald-400 underline-offset-4 transition-all duration-200 ease-in-out" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-sm tracking-wide text-slate-400 hover:text-slate-50 underline decoration-emerald-400 underline-offset-4 transition-all duration-200 ease-in-out" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-sm tracking-wide text-slate-400 hover:text-slate-50 underline decoration-emerald-400 underline-offset-4 transition-all duration-200 ease-in-out" href="#">LinkedIn</a>
+<a class="font-['Inter'] text-sm tracking-wide text-slate-400 hover:text-slate-50 underline decoration-emerald-400 underline-offset-4 transition-all duration-200 ease-in-out" href="#">Insights</a>
+</div>
+<p class="font-['Inter'] text-sm tracking-wide text-slate-400">© 2024 Cohort Strategy. All rights reserved.</p>
+</div>
+</footer>
+</body></html>
