@@ -1,114 +1,92 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import logo from "@/assets/images/logo.png";
-import {
-  NavigationMenu,
-  NavigationMenuList,
-  NavigationMenuItem,
-  NavigationMenuTrigger,
-  NavigationMenuContent,
-  NavigationMenuLink,
-} from "@/components/ui/navigation-menu";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
+import { CohortLogo } from "@/components/ui/CohortLogo";
 import { Menu } from "lucide-react";
+
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+];
 
 export function Navbar() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const location = useLocation();
 
   const handleLinkClick = () => {
     setIsSheetOpen(false);
   };
 
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
+  };
+
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-background/80 backdrop-blur border-b border-border px-4 py-2 flex items-center justify-between">
-      {/* Logo always visible */}
-      <Link to="/" className="flex items-center gap-2">
-        <img src={logo} alt="Cohort Logo" className="h-10 w-auto" />
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#131314]/60 backdrop-blur-xl px-6 lg:px-12 py-4 flex items-center justify-between">
+      <Link to="/" className="flex items-center">
+        <CohortLogo height={28} className="text-foreground" />
       </Link>
+
       {/* Desktop Navigation */}
-      <div className="hidden md:flex">
-        <NavigationMenu>
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuLink asChild>
-                <Link to="/" className="font-medium px-4 py-2 rounded hover:bg-primary hover:text-white transition-colors">Home</Link>
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Solutions</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <div className="flex flex-col gap-2 min-w-[320px] p-4">
-                  <NavigationMenuLink asChild>
-                    <Link to="/solutions/ai-advisory" className="block group px-4 py-3 rounded hover:bg-primary/10 transition-colors">
-                      <div className="font-semibold text-base text-foreground">AI Advisory</div>
-                      <div className="text-sm text-muted-foreground group-hover:text-primary mt-1">Discover How AI Can Work for You</div>
-                    </Link>
-                  </NavigationMenuLink>
-                  <NavigationMenuLink asChild>
-                    <Link to="/solutions/ai-recruitment" className="block group px-4 py-3 rounded hover:bg-primary/10 transition-colors">
-                      <div className="font-semibold text-base text-foreground">AI Recruitment</div>
-                      <div className="text-sm text-muted-foreground group-hover:text-primary mt-1">Try our AI Recruitment Tool</div>
-                    </Link>
-                  </NavigationMenuLink>
-                </div>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>About</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <div className="flex flex-col gap-2 min-w-[320px] p-4">
-                  <NavigationMenuLink asChild>
-                    <Link to="/about/mission" className="block group px-4 py-3 rounded hover:bg-primary/10 transition-colors">
-                      <div className="font-semibold text-base text-foreground">Mission</div>
-                      <div className="text-sm text-muted-foreground group-hover:text-primary mt-1">Learn about our mission and values</div>
-                    </Link>
-                  </NavigationMenuLink>
-                  <NavigationMenuLink asChild>
-                    <Link to="/about/team" className="block group px-4 py-3 rounded hover:bg-primary/10 transition-colors">
-                      <div className="font-semibold text-base text-foreground">Team</div>
-                      <div className="text-sm text-muted-foreground group-hover:text-primary mt-1">Meet our expert team</div>
-                    </Link>
-                  </NavigationMenuLink>
-                </div>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuLink asChild>
-                <Link to="/contact" className="font-medium px-4 py-2 rounded hover:bg-primary hover:text-white transition-colors">Contact</Link>
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
+      <div className="hidden md:flex items-center gap-1">
+        {navLinks.map((link) => (
+          <Link
+            key={link.to}
+            to={link.to}
+            className={`font-sans text-sm tracking-wide px-4 py-2 transition-colors ${
+              isActive(link.to)
+                ? "text-secondary"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {link.label}
+          </Link>
+        ))}
+        <Link
+          to="/contact"
+          className="ml-4 font-sans text-xs font-semibold uppercase tracking-widest px-5 py-2.5 bg-gradient-to-r from-secondary to-secondary-strong text-secondary-foreground rounded-sm transition-opacity hover:opacity-90"
+        >
+          Partner With Us
+        </Link>
       </div>
+
       {/* Mobile Navigation */}
       <div className="md:hidden">
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger asChild>
-            <button className="p-2 rounded hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary">
+            <button className="p-2 text-foreground">
               <Menu className="h-6 w-6" />
             </button>
           </SheetTrigger>
-          <SheetContent side="left" className="p-0 w-64" onOpenAutoFocus={(e) => e.preventDefault()}>
-            <div className="flex flex-col gap-2 p-4">
-              <Link to="/" className="flex items-center gap-2 mb-4" onClick={handleLinkClick}>
-                <img src={logo} alt="Cohort Logo" className="h-10 w-auto" />
+          <SheetContent side="left" className="p-0 w-72 bg-[#131314] border-r border-outline-variant/15">
+            <div className="flex flex-col gap-1 p-6 pt-12">
+              <Link to="/" className="flex items-center mb-8" onClick={handleLinkClick}>
+                <CohortLogo height={28} className="text-foreground" />
               </Link>
-              <Link to="/" className="font-medium py-2 rounded hover:bg-primary hover:text-white" onClick={handleLinkClick}>Home</Link>
-              <div>
-                <div className="font-medium py-2">Solutions</div>
-                <div className="pl-4 flex flex-col gap-1">
-                  <Link to="/solutions/ai-advisory" className="py-1 rounded hover:bg-primary hover:text-white" onClick={handleLinkClick}>AI Advisory</Link>
-                  <Link to="/solutions/ai-recruitment" className="py-1 rounded hover:bg-primary hover:text-white" onClick={handleLinkClick}>AI Recruitment</Link>
-                </div>
-              </div>
-              <div>
-                <div className="font-medium py-2">About</div>
-                <div className="pl-4 flex flex-col gap-1">
-                  <Link to="/about/mission" className="py-1 rounded hover:bg-primary hover:text-white" onClick={handleLinkClick}>Mission</Link>
-                  <Link to="/about/team" className="py-1 rounded hover:bg-primary hover:text-white" onClick={handleLinkClick}>Team</Link>
-                </div>
-              </div>
-              <Link to="/contact" className="font-medium py-2 rounded hover:bg-primary hover:text-white" onClick={handleLinkClick}>Contact</Link>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`font-sans text-base py-3 transition-colors ${
+                    isActive(link.to)
+                      ? "text-secondary"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                  onClick={handleLinkClick}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                to="/contact"
+                className="mt-6 font-sans text-xs font-semibold uppercase tracking-widest px-5 py-3 bg-gradient-to-r from-secondary to-secondary-strong text-secondary-foreground rounded-sm text-center transition-opacity hover:opacity-90"
+                onClick={handleLinkClick}
+              >
+                Partner With Us
+              </Link>
             </div>
           </SheetContent>
         </Sheet>
